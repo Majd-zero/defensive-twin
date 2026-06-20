@@ -6,10 +6,10 @@ wifi:
   # BSSID (MAC address) of your router - REQUIRED
   # Get this by running: sudo iw dev wlan0 link
   # Or from: ip link show
-  router_bssid: "00:11:22:33:44:55"
+  router_bssid: "30:07:5c:ae:53:cb"
   
   # Wireless interface (wlan0, wlan1, etc.)
-  interface: "wlan0"
+  interface: "wlp4s0"
   
   # Network range (CIDR format) - used for ARP scanning
   network_range: "192.168.1.0/24"
@@ -28,6 +28,9 @@ router:
   
   # Router model/brand for scraping hints (TP-Link, ASUS, Netgear, etc.)
   model: "Generic"
+  # Enable/disable router hardening audit module
+  # Set to false if router login mechanism isn't yet implemented (e.g. single-pa>
+  enabled: false
 
 # Telegram Notifications
 telegram:

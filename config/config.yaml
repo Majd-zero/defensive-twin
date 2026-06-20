@@ -1,0 +1,115 @@
+# Defensive Twin - Home Network Defensive Monitoring System
+# Configuration File
+
+# WiFi Configuration
+wifi:
+  # BSSID (MAC address) of your router - REQUIRED
+  # Get this by running: sudo iw dev wlan0 link
+  # Or from: ip link show
+  router_bssid: "00:11:22:33:44:55"
+  
+  # Wireless interface (wlan0, wlan1, etc.)
+  interface: "wlan0"
+  
+  # Network range (CIDR format) - used for ARP scanning
+  network_range: "192.168.1.0/24"
+
+# Router Access Configuration
+router:
+  # Router IP address
+  ip: "192.168.1.1"
+  
+  # Router admin username (will be read from secrets.env)
+  username: "admin"
+  
+  # Router admin password (will be read from secrets.env)
+  # DO NOT hardcode! Use secrets.env only
+  password_env_var: "ROUTER_PASSWORD"
+  
+  # Router model/brand for scraping hints (TP-Link, ASUS, Netgear, etc.)
+  model: "Generic"
+
+# Telegram Notifications
+telegram:
+  # Bot token (from secrets.env)
+  token_env_var: "TELEGRAM_BOT_TOKEN"
+  
+  # Chat ID to receive alerts
+  chat_id_env_var: "TELEGRAM_CHAT_ID"
+  
+  # Rate limiting: max alerts of same type per window (in seconds)
+  rate_limit_seconds: 300
+
+# Monitoring Intervals (in seconds)
+monitoring:
+  # Device discovery scan interval
+  device_discovery_interval: 300  # 5 minutes
+  
+  # Router audit interval
+  router_audit_interval: 86400  # 24 hours
+  
+  # Port scanning interval
+  port_scan_interval: 3600  # 1 hour
+  
+  # WiFi threat detection interval
+  wifi_threat_interval: 30  # 30 seconds
+  
+  # Report generation intervals
+  daily_report_time: "08:00"  # 8 AM
+  weekly_report_day_time: "Monday 09:00"  # Monday 9 AM
+
+# Port Scanning
+port_scanning:
+  # Ports to scan (top 100 most common)
+  # nmap syntax: "1-65535", "22,80,443,3389", etc.
+  ports: "1-10000"
+  
+  # Scan timeout per host (seconds)
+  timeout: 30
+  
+  # nmap timing template: T2 (sneaky), T3 (normal), T4 (aggressive)
+  timing_template: "T2"
+
+# WiFi Threat Detection
+wifi_threat_detection:
+  # Deauth flood threshold: number of deauth frames
+  deauth_threshold: 10
+  
+  # Time window for deauth threshold (seconds)
+  deauth_window: 30
+  
+  # Enable Monitor mode automatically
+  auto_monitor_mode: true
+  
+  # Return to Managed mode after detection complete
+  auto_managed_restore: true
+
+# Database
+database:
+  # SQLite database file path
+  path: "db/defensive_twin.db"
+  
+  # Auto-vacuum to keep DB optimized
+  vacuum: true
+
+# Logging
+logging:
+  # Log file location
+  log_file: "logs/defensive_twin.log"
+  
+  # Log level: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: "INFO"
+  
+  # Rotation: daily, weekly, size-based
+  rotation: "daily"
+
+# Security Settings
+security:
+  # Only scan RFC1918 (private) networks
+  enforce_private_networks: true
+  
+  # Require device approval before port scanning
+  require_device_approval: true
+  
+  # OUI database cache location (for vendor lookup)
+  oui_cache_path: "data/oui.txt"

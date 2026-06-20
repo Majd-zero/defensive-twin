@@ -59,17 +59,23 @@ class DefensiveTwinScheduler:
             )
             
             # Router Audit (every 24 hours)
-            router_audit_interval = self.config.router_audit_interval
-            logger.info(
-                f"🔧 Router Hardening Audit scheduled every {router_audit_interval}s"
-            )
-            self.scheduler.add_job(
-                self._run_router_audit,
-                IntervalTrigger(seconds=router_audit_interval),
-                id='router_audit',
-                name='Router Hardening Audit',
-                max_instances=1
-            )
+            router_audit_enabled = self.config.get('router', 'enabled', True)
+            if router_audit_enabled:
+                router_audit_interval = self.config.router_audit_interval
+                logger.info(
+                    f"🔧 Router Hardening Audit scheduled every {router_audit_interval}s"
+                )
+                self.scheduler.add_job(
+                    self._run_router_audit,
+                    IntervalTrigger(seconds=router_audit_interval),
+                    id='router_audit',
+                    name='Router Hardening Audit',
+                    max_instances=1
+                )
+            else:
+                logger.info(
+                    "⏸ Router Hardening Audit DISABLED (router.enabled=false in config.yaml) — skipping"
+                )
             
             # Port Monitoring (every 1 hour)
             port_scan_interval = self.config.port_scan_interval
